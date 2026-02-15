@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz San Valentín</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;600&display=swap');
+
+        body {
+            background-color: #fff5f5;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Animación de lluvia de corazones */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Efecto de giro de la tarjeta */
+        .card-container {
+            perspective: 1000px;
+            width: 350px;
+            height: 500px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .card-container.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 8px solid white;
+        }
+
+        .card-front {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        .card-back {
+            background-color: white;
+            color: #ff4d6d;
+            transform: rotateY(180deg);
+            padding: 1.5rem;
+            text-align: center;
+            overflow-y: auto;
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .poem-text {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        #proposal-section, #main-content {
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .hidden-section {
+            display: none;
+            opacity: 0;
+        }
+
+        /* Contenedor de video mejorado */
+        .video-wrapper {
+            width: 90vw;
+            max-width: 400px;
+            aspect-ratio: 9/16;
+            margin-top: 2rem;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border: 6px solid white;
+            background: black;
+        }
+
+        /* ESTILO PARA LA IMAGEN GRANDE */
+        .hero-image-container {
+            width: 90vw;
+            max-width: 450px;
+            height: auto;
+            margin: 0 auto 1.5rem;
+            border-radius: 20px;
+            border: 10px solid white;
+            box-shadow: 0 15px 45px rgba(255, 77, 109, 0.4);
+            overflow: hidden;
+            transform: rotate(-2deg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hero-image-container:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 0 20px 55px rgba(255, 77, 109, 0.5);
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <!-- Contenedor para los corazones animados -->
+    <div id="heart-container"></div>
+
+    <!-- SECCIÓN 1: LA PROPUESTA INTERACTIVA -->
+    <div id="proposal-section" class="z-10 text-center flex flex-col items-center w-full">
+        <h1 class="text-5xl md:text-7xl text-red-600 cursive mb-4">¿Quieres ser mi San Valentín?</h1>
+        <h2 class="text-4xl md:text-6xl text-red-400 cursive mb-8">My AREBB 🥺🥹</h2>
+        
+        <div class="flex flex-wrap items-center justify-center gap-6 mb-8" id="button-group">
+            <button id="btn-si" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-10 rounded-full shadow-2xl transition-all duration-200 transform hover:scale(1)">
+                ¡SÍ! ❤️
+            </button>
+            
+            <button id="btn-no" class="bg-red-500 text-white font-bold py-4 px-10 rounded-full shadow-lg transition-all duration-200">
+                No
+            </button>
+        </div>
+
+        <!-- Video con sonido habilitado y mayor tamaño -->
+        <div class="video-wrapper">
+            <video id="myVideo" autoplay loop playsinline class="w-full h-full object-cover">
+                <source src="VIDEO.mp4" type="video/mp4">
+                Tu navegador no soporta videos.
+            </video>
+        </div>
+        <p class="mt-4 text-xs text-gray-400 italic">(Toca el video si no escuchas el audio)</p>
+    </div>
+
+    <!-- SECCIÓN 2: CONTENIDO PRINCIPAL -->
+    <div id="main-content" class="hidden-section z-10 flex flex-col items-center w-full pt-2">
+        <div class="text-center mb-6">
+            <!-- Imagen 1 mucho más grande y con estilo destacado -->
+            <div class="hero-image-container">
+                <img src="imagen1.jpeg" alt="Nuestra foto especial">
+            </div>
+            <h1 class="text-4xl md:text-6xl text-red-600 cursive mb-1 leading-tight">¡Sabía que dirías que sí!</h1>
+            <p class="text-gray-500 text-base italic">Toca la tarjeta de abajo para leer mi secreto</p>
+        </div>
+
+        <div class="card-container mb-10" onclick="this.classList.toggle('is-flipped')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <svg class="w-20 h-20 mb-3 pulse" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"></path>
+                    </svg>
+                    <h2 class="text-2xl cursive">Para la dueña de mi corazón</h2>
+                </div>
+                
+                <div class="card-back">
+                    <h2 class="text-xl cursive mb-2 underline">Bajo la Luna</h2>
+                    <div class="poem-text mb-3 text-gray-700">
+                        <p>"La luna asoma su rostro de plata,<br>
+                        buscando en la noche tu dulce mirar,<br>
+                        es ella testigo de cómo me encanta,<br>
+                        perderme en tu risa y volverte a amar.<br><br>
+                        No hay astro en el cielo ni noche serena,<br>
+                        que brille tanto como tu corazón,<br>
+                        eres la calma que borra mi pena,<br>
+                        la luna más bella, mi única razón."</p>
+                    </div>
+                    <div class="w-12 h-1 bg-red-100 mx-auto mb-3"></div>
+                    <p class="text-sm leading-relaxed font-semibold">
+                        "Gracias por ser mi luz en la oscuridad."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center gap-4 w-full max-w-md px-4 pb-16">
+            <a href="https://photos.app.goo.gl/n9rPy8V3i2pBHCG27" target="_blank" class="w-full bg-white/80 backdrop-blur-sm border-2 border-red-400 text-red-600 font-bold py-3 px-6 rounded-2xl shadow-lg hover:bg-red-50 transition text-center text-base">
+                📸 Mira, siempre te ves hermosa 🥰❤️‍🩹
+            </a>
+
+            <a href="imagen2.jpeg" target="_blank" class="w-full bg-red-500 hover:bg-red-600 text-white font-medium py-4 px-6 rounded-2xl shadow-xl transition duration-300 transform hover:-translate-y-1 text-center leading-snug text-sm">
+                "Te amo tanto como la sensación de meter una canasta, eres la reina de mi tablero de ajedrez y fuiste una gran motivación para mi todo este tiempo" 🏀♟️<br><span class="text-xs font-light">(Da click aquí para ver una sorpresa)</span>
+            </a>
+
+            <button id="magicBtn" class="mt-4 text-red-500 font-black py-2 px-6 rounded-full border-2 border-red-200 bg-white hover:bg-red-50 transition-all shadow-md text-sm">
+                ¡Más amor! ❤️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const btnSi = document.getElementById('btn-si');
+        const btnNo = document.getElementById('btn-no');
+        const proposalSection = document.getElementById('proposal-section');
+        const mainContent = document.getElementById('main-content');
+        const video = document.getElementById('myVideo');
+        
+        let siScale = 1;
+        let noScale = 1;
+
+        // Intentar reproducir audio al interactuar con cualquier parte
+        document.body.addEventListener('click', () => {
+            if (video) {
+                video.muted = false;
+                video.play().catch(e => console.log("Audio play blocked"));
+            }
+        }, { once: true });
+
+        btnNo.addEventListener('click', () => {
+            siScale += 0.5;
+            noScale -= 0.15;
+            if (noScale < 0.2) noScale = 0.2; 
+            btnSi.style.transform = `scale(${siScale})`;
+            btnNo.style.transform = `scale(${noScale})`;
+            const x = Math.random() * 40 - 20;
+            const y = Math.random() * 40 - 20;
+            btnNo.style.translate = `${x}px ${y}px`;
+            const messages = ["¿Segura?", "Piénsalo bien...", "¡Atrévete!", "¡Di que sí!", "💔", "No acepto un no"];
+            btnNo.innerText = messages[Math.floor(Math.random() * messages.length)];
+        });
+
+        btnSi.addEventListener('click', () => {
+            proposalSection.style.opacity = '0';
+            setTimeout(() => {
+                proposalSection.classList.add('hidden-section');
+                mainContent.classList.remove('hidden-section');
+                window.scrollTo(0, 0); // Asegura que empiece desde arriba
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                    // Lluvia masiva de corazones al aceptar
+                    for(let i = 0; i < 80; i++) {
+                        setTimeout(createHeart, i * 20);
+                    }
+                }, 50);
+            }, 500);
+        });
+
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            const startLeft = Math.random() * 100;
+            const duration = Math.random() * 3 + 2;
+            const size = Math.random() * 25 + 10;
+            heart.style.left = startLeft + 'vw';
+            heart.style.top = '-50px';
+            heart.style.animationDuration = duration + 's';
+            heart.style.fontSize = size + 'px';
+            heart.style.opacity = Math.random() * 0.7 + 0.3;
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        setInterval(createHeart, 400);
+
+        const magicBtn = document.getElementById('magicBtn');
+        magicBtn.addEventListener('click', () => {
+            for(let i = 0; i < 60; i++) {
+                setTimeout(createHeart, i * 30);
+            }
+            magicBtn.innerText = "¡SIEMPRE JUNTOS! ♾️";
+            setTimeout(() => { magicBtn.innerText = "¡Más amor! ❤️"; }, 3000);
+        });
+    </script>
+</body>
+</html>
